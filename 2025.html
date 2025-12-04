@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kenangan 2025</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      min-height: 100vh;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+   .vimeo-video {
+  display: block;
+  border-radius: 20px;
+  max-width: 380px;
+  width: 100%;
+  aspect-ratio: 9/16;
+  background: #000;
+}
+
+
+
+    /* ===== BACKGROUND GAMBAR + TRANSPARAN ===== */
+    .bg-image {
+      position: fixed;
+      inset: 0;
+      background: url('foto/jawir.png') center center / cover no-repeat; /* GANTI NAMA GAMBAR DI SINI */
+      filter: blur(4px) brightness(0.6);
+      transform: scale(1.05);
+      z-index: -20;
+    }
+
+    /* ===== LAPISAN WARNA & ANIMASI HALUS DI ATAS GAMBAR ===== */
+    .bg-anim {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 0% 0%, #ff7a9b33, transparent 60%),
+        radial-gradient(circle at 100% 100%, #ffb34733, transparent 60%),
+        radial-gradient(circle at 50% 120%, #7f7fff33, transparent 60%),
+        transparent;
+      animation: moveGlow 18s linear infinite alternate;
+      z-index: -15;
+    }
+
+    @keyframes moveGlow {
+      0%   { filter: blur(10px) brightness(0.9); transform: scale(1); }
+      100% { filter: blur(16px) brightness(1);   transform: scale(1.05); }
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.65), rgba(0,0,0,0.9));
+      z-index: -10;
+    }
+
+    /* ===== TOMBOL KEMBALI ===== */
+    .back-btn {
+      position: fixed;
+      top: 14px;
+      left: 18px;
+      z-index: 20;
+    }
+
+    .back-btn a {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(8px);
+      transition: 0.2s;
+    }
+
+    .back-btn a:hover {
+      background: rgba(255,255,255,0.14);
+      transform: translateY(-2px);
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.9);
+    }
+
+    header p {
+      margin: 8px auto 4px;
+      color: #e7e7e7;
+      font-size: 15px;
+      max-width: 520px;
+      line-height: 1.6;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+    }
+
+    .emoji-bounce {
+      margin-top: 4px;
+      font-size: 20px;
+      animation: bounce 1.2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-6px); }
+    }
+
+    /* ===== VIDEO WRAPPER DI TENGAH ===== */
+    .video-wrapper {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 16px 40px;
+      position: relative;
+    }
+
+    /* BAYANGAN OVAL DI BAWAH HP (BIAR KELIHATAN MENGAMBANG) */
+    .phone-shadow {
+      position: absolute;
+      bottom: 18px;
+      width: 260px;
+      height: 40px;
+      background: radial-gradient(circle, rgba(0,0,0,0.8), transparent 70%);
+      filter: blur(10px);
+      opacity: 0.7;
+      z-index: 0;
+      animation: shadowFloat 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes shadowFloat {
+      0%   { transform: scaleX(1);   opacity: 0.6; }
+      100% { transform: scaleX(1.1); opacity: 0.8; }
+    }
+
+    .video-frame {
+      position: relative;
+      padding: 10px;
+      background: rgba(10,10,10,0.35);   /* transparan, biar background kelihatan */
+      border-radius: 26px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.9);
+      border: 1px solid rgba(255,255,255,0.15);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      animation: floatSoft 9s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    /* GLOW LEMBUT DI LUAR “HP” */
+    .video-frame::before {
+      content: "";
+      position: absolute;
+      inset: -22%;
+      background:
+        radial-gradient(circle at 15% 0%,   rgba(255,122,155,0.5), transparent 65%),
+        radial-gradient(circle at 85% 100%, rgba(127,127,255,0.55), transparent 65%);
+      filter: blur(18px);
+      opacity: 0.45;
+      z-index: -1;
+      animation: softGlow 10s ease-in-out infinite alternate;
+    }
+
+    /* Ring tipis mengikuti frame */
+    .video-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 0 22px rgba(255,255,255,0.18);
+      pointer-events: none;
+    }
+
+    @keyframes softGlow {
+      0%   { opacity: 0.35; transform: scale(0.98); }
+      100% { opacity: 0.7;  transform: scale(1.03); }
+    }
+
+    @keyframes floatSoft {
+      0%   { transform: translateY(2px); }
+      100% { transform: translateY(-8px); }
+    }
+
+    .video-frame:hover {
+      box-shadow: 0 28px 60px rgba(0,0,0,0.98);
+      border-color: rgba(255,255,255,0.22);
+      transform: translateY(-6px) scale(1.03);
+    }
+
+    video {
+      display: block;
+      border-radius: 20px;
+      max-width: 380px;
+      width: 100%;
+      aspect-ratio: 9/16;
+      object-fit: cover;
+      background: #000;
+    }
+
+    /* ===== FULLSCREEN: TETAP POTRAIT ===== */
+    video:fullscreen {
+      max-width: 60vh !important;
+      max-height: 100vh !important;
+      width: auto !important;
+      height: auto !important;
+      aspect-ratio: 9/16 !important;
+      object-fit: contain !important;
+      background: #000;
+    }
+
+    .video-frame:fullscreen video {
+      max-width: 60vh !important;
+      max-height: 100vh !important;
+      aspect-ratio: 9/16 !important;
+    }
+
+    video::-webkit-media-controls-fullscreen-button {
+      display: block !important;
+    }
+
+    /* ===== RESPONSIVE MOBILE ===== */
+    @media (max-width: 600px) {
+      header h1 { font-size: 22px; }
+      header p  { font-size: 14px; padding: 0 6px; }
+      .video-frame { padding: 8px; }
+      .phone-shadow { width: 210px; }
+      video { max-width: 88vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="bg-image"></div>
+  <div class="bg-anim"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="back-btn">
+    <a href="gerbang.html">← Kembali</a>
+  </div>
+
+  <header>
+    <h1>sekali lagi HAPPY 21 YAHH BUBB💓💓
+</h1>
+    <p>
+      wish u all the best sayangku sukses selalu.  
+      Sebelumnya maaf kalau emang sering berantem, tapi disaat kamu ulang tahun
+      aku punya tanggung jawab buat ngebahagiain orang yang aku sayang.
+      Maafin aku kalau abis ini aku bakal cape dan gabisa ngebahagiain kamu lagi,
+      tapi video dan apa yang kasih kekamu itu tetep abadi selamanya🤍🕊.
+      aku bikin lagu ini emang pake AI tapi liriknya 100% dari hati hehe.
+      sehabis ini aku bakal jadi diri aku kaya biasa, tanggung jawab aku ngebahagiain kamu di hari kelahiran kamu sudah selesai,
+      I LOVEE U SO MUCHH BABYGIRL💓💓..
+
+    </p>
+    <div class="emoji-bounce">👇</div>
+  </header>
+
+  <div class="video-wrapper">
+    <!-- bayangan mengambang -->
+    <div class="phone-shadow"></div>
+
+    <div class="video-frame">
+  <iframe
+    src="https://player.vimeo.com/video/1143450191?title=0&byline=0&portrait=0&badge=0&autopause=0&autoplay=1&muted=1&playsinline=1"
+    class="vimeo-video"
+    frameborder="0"
+    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"
+    title="HBD LAURA 21"
+  ></iframe>
+</div>
+
+<script src="https://player.vimeo.com/api/player.js"></script>
+
+
+
+  </div>
+
+</body>
+</html>
